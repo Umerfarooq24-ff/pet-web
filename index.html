@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petvet Care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f7f7f7;
+    }
+
+    
+    #main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 50px;
+      background-color: #ffffff;
+      font-size: 13px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .right {
+      color: #555;
+    }
+
+    .right b {
+      color: #000;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #aaa;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .icon:hover {
+      background-color: #ff4081;
+      color: white;
+      border-color: #ff4081;
+      animation:jello 1s;
+    }
+
+    .icon i {
+      font-size: 15px;
+    }
+
+   
+    #nav {
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 50px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-left i {
+      font-size: 26px;
+      color: #ff4081;
+      animation:heartBeat 10s;
+    }
+
+    .nav-left .title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .nav-left .subtitle {
+      font-size: 12px;
+      color: #ff4081;
+      margin-top: -3px;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-center a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-center a:hover,
+    .nav-center a.active {
+      color: #ff4081;
+    }
+
+    .nav-right button {
+      background-color: #ff4081;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-right button:hover {
+      background-color: #e0336c;
+    }
+
+   
+    .hero {
+      background: url('bg_1.jpg') no-repeat center center/cover;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 80px;
+      color: black;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #666;
+      margin-top: 15px;
+      margin-bottom: 25px;
+      max-width: 550px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .hero-buttons .btn1 {
+      background-color: #ff4081;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-buttons .btn1:hover {
+      background-color: #e0336c;
+    }
+
+    .hero-buttons .btn2 {
+      background-color: #8cc63f;
+      color: white;
+      border: solid 1px #8cc63f;
+      padding: 12px 22px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-buttons .btn2:hover {
+      background-color: transparent;
+      color: #8cc63f;
+    }
+
+    
+    .cards {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      margin-top: -60px;
+      padding: 0 70px 60px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: white;
+      width: 280px;
+      height: 140px;
+      border-radius: 10px;
+      padding: 25px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background-color: #ff4081;
+      color: #fff;
+    }
+
+    .card:hover .card-icon {
+      background-color: #fff;
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 80%;
+      background-color: #ffe6ef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-icon i {
+      color: #ff4081;
+      font-size: 24px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.4;
+    }
+
+    .card:hover p {
+      color: #fff;
+    }
+
+
+.hero2 {
+  padding: 80px 70px;
+  background: #fff;
+}
+
+.hero2-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.hero2-img {
+  flex: 1;
+}
+
+.hero2-img img {
+  width: 80%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background-repeat: no-repeat;
+}
+
+.hero2-content {
+  flex: 1;
+}
+
+.hero2-content h5 {
+  color: #ff4081;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.hero2-content h2 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #111;
+  line-height: 1.3;
+}
+
+.hero2-content p {
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.hero2-features {
+  display: grid;
+  gap: 15px;
+}
+
+.hero2-features .feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.hero2-features .feature i {
+  background: #ff4081;
+  color: white;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+.hero2-features .feature:hover i {
+  background: #8cc63f;
+}
+
+    .team-section {
+  padding: 60px 80px;
+  background: #f7f7f7;
+}
+
+.team-cards {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 25px 20px;
+  width: 300px;
+  height: 350px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.team-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.team-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.team-card .role {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff4081;
+  margin-bottom: 15px;
+}
+
+.team-card .social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.team-card .social i {
+  width: 32px;
+  height: 32px;
+  background: #ff4081;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.team-card .social i:hover {
+
+   background-color:white;
+      color: #8cc63f;
+  }
+
+
+
+  .team-section .team-card:hover {
+    background-color: #8cc63f;
+  }
+
+
+  .team-card .social i {
+  width: 32px;
+  height: 32px;
+  background: #ff4081;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+  animation:backInLeft 2s;
+}
+
+.team-card .social i:hover {
+  background-color:white;
+  color: #8cc63f;
+}
+
+
+
+
+.hero3 {
+  position: relative;
+  background-attachment:fixed ;
+  padding: 80px 50px;
+  text-align: center;
+  color: #fff;
+  background-image: url(bg_3.jpg);
+}
+
+.hero3 .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,64,129,0.85);
+}
+
+.hero3-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero3-content h5 {
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero3-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+.testimonials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: #fff;
+  color: #333;
+  padding: 25px 20px;
+  border-radius: 10px;
+  width: 280px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.3s;
+  animation:backInLeft 1s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+}
+
+.testimonial-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h4 {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.testimonial-card .role {
+  color: #ff4081;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+
+.pricing-section {
+  background: #fff;
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.pricing-section h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 50px;
+}
+
+.pricing-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.pricing-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  width: 260px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.pricing-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.pricing-card h3 {
+  color: #ff4081;
+  margin-top: 15px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pricing-card h1 {
+  font-size: 42px;
+  color: #ff4081;
+  margin: 10px 0;
+}
+
+.pricing-card h1 span {
+  font-size: 14px;
+  color: #666;
+}
+
+.pricing-card ul {
+  list-style: none;
+  margin: 15px 0;
+  padding: 0;
+  width: 100%;
+}
+
+.pricing-card ul li {
+  font-size: 14px;
+  color: #333;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.pricing-card button {
+  background: #ff4081;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 20px 0 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pricing-card button:hover {
+  background: #e0336c;
+}
+
+
+
+.blog-section {
+      background: #fff;
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .blog-section h5 {
+      color: #ff4081;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .blog-section h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 50px;
+    }
+
+    .blog-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .blog-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      width: 300px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .blog-meta {
+      font-size: 12px;
+      color: #ff4081;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .blog-content h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .blog-content p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .blog-content button {
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .blog-content button:hover {
+      background: #e0336c;
+    }
+
+
+.footer {
+  background-color:black;
+  color: #e0336c;
+  padding: 60px 70px 20px;
+  font-size: 14px;
+  animation: fadeInUp 1.5s;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-about {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-about h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.footer-about p {
+  color: #aaa;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: #ff4081;
+  color: #fff;
+  border-radius: 50%;
+  margin-right: 10px;
+
+  animation:flipInX 1s;
+}
+
+.footer-social a:hover {
+  background-color: #8cc63f;
+  color: #fff;
+  
+}
+
+.footer-links {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #ff4081;
+  padding-left: 5px;
+}
+
+.footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-contact p {
+  margin: 8px 0;
+  color: #aaa;
+}
+
+.footer-contact i {
+  color: #ff4081;
+  margin-right: 8px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  padding-top: 15px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.footer-bottom b {
+  color: #ff4081;
+}
+
+
+
+  </style>
+</head>
+<body>
+  
+  <div id="main">
+    <div class="right">
+      Phone no: <b>+00 1234 567</b> or email us: <b>emailsample@email.com</b>
+    </div>
+    <div class="left">
+      <div class="icon"><i class="fa-brands fa-facebook-f animate__jello"></i></div>
+      <div class="icon"><i class="fa-brands fa-twitter animate__jello"></i></div>
+      <div class="icon"><i class="fa-brands fa-instagram animate__jello"></i></div>
+      <div class="icon"><i class="fa-solid fa-globe animate__jello"></i></div>
+    </div>
+  </div>
+
+  
+  <div id="nav">
+    <div class="nav-left">
+      <i class="fa-solid fa-stethoscope animate__heartBeat"></i>
+      <div>
+        <div class="title">Petvet</div>
+        <div class="subtitle">Pet Care</div>
+      </div>
+    </div>
+    <div class="nav-center">
+      <a href="#" class="active">Home</a>
+      <a href="#">About</a>
+      <a href="#">Groomers</a>
+      <a href="#">Services</a>
+      <a href="#">Blog</a>
+      <a href="#">Pricing</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button>Free Consultation</button>
+    </div>
+  </div>
+
+  
+  <div class="hero">
+    <h1>The Kind of Care<br>Your Pets Deserve</h1>
+    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+    <div class="hero-buttons">
+      <button class="btn1">Make An Appointment</button>
+      <button class="btn2">11-234-5678-9102</button>
+    </div>
+  </div>
+
+ 
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <i class="fa-solid fa-virus"></i>
+      </div>
+      <div>
+        <h3>Veterinary Service</h3>
+        <p>Professional health care for your beloved pets.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <i class="fa-solid fa-shower"></i>
+      </div>
+      <div>
+        <h3>Pet Grooming</h3>
+        <p>Clean and style your pets to keep them happy.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <i class="fa-solid fa-cat"></i>
+      </div>
+      <div>
+        <h3>Pet Sitting</h3>
+        <p>Reliable and caring sitters while youre away.</p>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<div class="hero2">
+  <div class="hero2-container">
+    
+   
+    <div class="hero2-img">
+      <img src="about.jpg" alt="Petvet Care">
+    </div>
+
+    
+    <div class="hero2-content">
+      <h5>WELCOME TO PETVET</h5>
+      <h2>We Are Best Agency <br> For Your Pets</h2>
+      <p>
+        A small river named Duden flows by their place and supplies it with the necessary regalia. 
+        It is a paradisematic country, in which roasted parts of sentences fly into your mouth.
+      </p>
+
+      <div class="hero2-features">
+        <div class="feature">
+          <i class="fa-solid fa-paw"></i>
+          <span>Qualified Groomer</span>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-paw"></i>
+          <span>Over 20 Years of Experienced</span>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-paw"></i>
+          <span>Animal Lover</span>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-paw"></i>
+          <span>Best Pet Care</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="team-section">
+  <h2 style="text-align:center; margin-bottom:40px; font-size:28px; font-weight:700;">Our Expert Team</h2>
+  <div class="team-cards">
+    
+    <div class="team-card">
+      <img src="doc-1.jpg" alt="Lloyd Wilson">
+      <h3>Lloyd Wilson</h3>
+      <p class="role">CEO, FOUNDER</p>
+      <div class="social" >
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-google"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="doc-2.jpg" alt="Rachel Parker">
+      <h3>Rachel Parker</h3>
+      <p class="role">TRAINER</p>
+      <div class="social green">
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-google"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="doc-3.jpg" alt="Ian Smith">
+      <h3>Ian Smith</h3>
+      <p class="role">GROOMER</p>
+      <div class="social">
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-google"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <img src="doc-4.jpg" alt="Alicia Henderson">
+      <h3>Alicia Henderson</h3>
+      <p class="role">GROOMER</p>
+      <div class="social">
+  <i class="fa-brands fa-twitter animate__animated animate__bounceIn"></i>
+  <i class="fa-brands fa-facebook-f animate__animated animate__bounceIn"></i>
+  <i class="fa-brands fa-google animate__animated animate__bounceIn"></i>
+  <i class="fa-brands fa-instagram animate__animated animate__bounceIn"></i>
+</div>
+
+  </div>
+</div>
+<div class="hero3">
+  <div class="overlay"></div>
+  <div class="hero3-content">
+    <h5>READ TESTIMONIALS</h5>
+    <h2>happy Customers Says</h2>
+    <div class="testimonials">
+      <div class="testimonial-card animate__backInLeft">
+        <img src="person_1.jpg" alt="Customer">
+        <p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+        <h4>Lloyd Gomez</h4>
+        <span class="role">CUSTOMER</span>
+      </div>
+      <div class="testimonial-card">
+        <img src="person_2.jpg" alt="Customer">
+        <p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+        <h4>Lloyd Gomez</h4>
+        <span class="role">CUSTOMER</span>
+      </div>
+      <div class="testimonial-card">
+        <img src="person_3.jpg" alt="Customer">
+        <p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+        <h4>Lloyd Gomez</h4>
+        <span class="role">CUSTOMER</span>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="pricing-section">
+  <h2>Choose Your Plan</h2>
+
+  <div class="pricing-container">
+
+    <div class="pricing-card">
+      <img src="pricing-1.jpg" alt="Basic Plan">
+      <h3>BASIC</h3>
+      <h1>$49<span>/mos</span></h1>
+      <ul>
+        <li>✔ 5 Dog Walk</li>
+        <li>✔ 3 Vet Visit</li>
+        <li>✔ 3 Pet Spa</li>
+        <li>✔ Free Supports</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+    <div class="pricing-card">
+      <img src="pricing-2.jpg" alt="Personal Plan">
+      <h3>PERSONAL</h3>
+      <h1>$79<span>/mos</span></h1>
+      <ul>
+        <li>✔ 5 Dog Walk</li>
+        <li>✔ 3 Vet Visit</li>
+        <li>✔ 3 Pet Spa</li>
+        <li>✔ Free Supports</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+    <div class="pricing-card">
+      <img src="pricing-3.jpg" alt="Business Plan">
+      <h3>BUSINESS</h3>
+      <h1>$109<span>/mos</span></h1>
+      <ul>
+        <li>✔ 5 Dog Walk</li>
+        <li>✔ 3 Vet Visit</li>
+        <li>✔ 3 Pet Spa</li>
+        <li>✔ Free Supports</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+    <div class="pricing-card">
+      <img src="pricing-4.jpg" alt="Exclusive Plan">
+      <h3>EXCLUSIVE</h3>
+      <h1>$109<span>/mos</span></h1>
+      <ul>
+        <li>✔ 5 Dog Walk</li>
+        <li>✔ 3 Vet Visit</li>
+        <li>✔ 3 Pet Spa</li>
+        <li>✔ Free Supports</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="blog-section">
+    <h5>BLOG UPDATES</h5>
+    <h2>Latest Blog Updates</h2>
+
+    <div class="blog-container">
+      <div class="blog-card">
+        <img src="image_1.jpg" alt="">
+        <div class="blog-content">
+          <div class="blog-meta">
+            <i class="fa-solid fa-calendar-days"></i> AUG. 12, 2020
+            <i class="fa-solid fa-user"></i> ADMIN
+            <i class="fa-solid fa-comment"></i> 3
+          </div>
+          <h3>Shelter and Feed Animals that Are in Need</h3>
+          <p>Far far away, behind the word mountains...</p>
+          <button>Read more</button>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="image_2.jpg" alt="">
+        <div class="blog-content">
+          <div class="blog-meta">
+            <i class="fa-solid fa-calendar-days"></i> AUG. 12, 2020
+            <i class="fa-solid fa-user"></i> ADMIN
+            <i class="fa-solid fa-comment"></i> 3
+          </div>
+          <h3>Shelter and Feed Animals that Are in Need</h3>
+          <p>Far far away, behind the word mountains...</p>
+          <button>Read more</button>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="image_3.jpg" alt="">
+        <div class="blog-content">
+          <div class="blog-meta">
+            <i class="fa-solid fa-calendar-days"></i> AUG. 12, 2020
+            <i class="fa-solid fa-user"></i> ADMIN
+            <i class="fa-solid fa-comment"></i> 3
+          </div>
+          <h3>Shelter and Feed Animals that Are in Need</h3>
+          <p>Far far away, behind the word mountains...</p>
+          <button>Read more</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3><i class="fa-solid fa-stethoscope"></i> Petvet Care</h3>
+      <p>Providing top-notch care for your pets. Our mission is to keep your furry friends happy, healthy, and loved.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f animate__flipInX"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter animate__flipInX"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram animate__flipInX"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in animate__flipInX"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Services</a></li>
+        <li><a href="#">Our Groomers</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p><i class="fa-solid fa-phone"></i> +00 1234 567 890</p>
+      <p><i class="fa-solid fa-envelope"></i> support@petvet.com</p>
+      <p><i class="fa-solid fa-location-dot"></i> 123 Pet Street, Petland, USA</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <b>Petvet Care</b>. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+
